@@ -1,0 +1,8 @@
+{
+  "folders": [{ "path": "." }],
+  "settings": {
+    "files.exclude": { "**/node_modules": true },
+    "search.exclude": { "**/.local-data": true },
+    "editor.tabSize": 2
+  }
+}

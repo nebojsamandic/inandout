@@ -1,0 +1,20 @@
+/* Page content changes gently; the navigation and footer do not dissolve. */
+#main:focus{outline:none}
+html[data-route-motion] #main{pointer-events:none}
+::view-transition{pointer-events:none}
+::view-transition-group(root){animation:none}
+::view-transition-old(root){animation:none;opacity:0}
+::view-transition-new(root){animation:none}
+::view-transition-group(route-content){animation:none}
+::view-transition-image-pair(route-content){isolation:isolate}
+::view-transition-old(route-content){mix-blend-mode:normal;animation:route-content-out 110ms ease-out both}
+::view-transition-new(route-content){mix-blend-mode:normal;animation:route-content-in 220ms cubic-bezier(.2,.7,.2,1) both}
+html[data-route-motion="filter"]::view-transition-old(route-content){animation:route-filter-out 90ms ease-out both}
+html[data-route-motion="filter"]::view-transition-new(route-content){animation:route-filter-in 180ms ease-out both}
+@keyframes route-content-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-4px)}}
+@keyframes route-content-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes route-filter-out{from{opacity:1}to{opacity:0}}
+@keyframes route-filter-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

@@ -1,0 +1,99 @@
+{
+  "notice": "Illustrative stock photography for the website preview. These images are not completed projects by In & Out Services and Solutions. Replace with owner-provided project photographs before representing actual work.",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "assets": [
+    {
+      "file": "kitchen.jpg",
+      "photographer": "Clay Banks",
+      "source": "https://unsplash.com/photos/modern-kitchen-with-wood-cabinets-cIKLvLXkN6Y",
+      "imageUrl": "https://images.unsplash.com/photo-1788910209057-45a91c34e9f2?w=2000&q=85&fit=crop&fm=jpg",
+      "license": "Unsplash License",
+      "width": 2000,
+      "height": 1334,
+      "bytes": 321256
+    },
+    {
+      "file": "bathroom.jpg",
+      "photographer": "Clay Banks",
+      "source": "https://unsplash.com/photos/modern-bathroom-with-marble-accents-and-a-large-plant-Fuguvv3goCA",
+      "imageUrl": "https://images.unsplash.com/photo-1771681278369-e2a5480b8c29?w=1800&q=85&fit=crop&fm=jpg",
+      "license": "Unsplash License",
+      "width": 1800,
+      "height": 1200,
+      "bytes": 205637
+    },
+    {
+      "file": "living.jpg",
+      "photographer": "Clay Banks",
+      "source": "https://unsplash.com/photos/modern-living-room-and-kitchen-with-natural-wood-accents-Hnec2oEbbxk",
+      "imageUrl": "https://images.unsplash.com/photo-1774200981075-a728eaaa3824?w=2000&q=85&fit=crop&fm=jpg",
+      "license": "Unsplash License",
+      "width": 2000,
+      "height": 1334,
+      "bytes": 401030
+    },
+    {
+      "file": "exterior.jpg",
+      "photographer": "Alef Morais",
+      "source": "https://unsplash.com/photos/modern-house-with-wooden-facade-and-stone-accents-emnfe1YR6io",
+      "imageUrl": "https://images.unsplash.com/photo-1766603636562-531bb3e1dda8?w=1800&q=85&fit=crop&fm=jpg",
+      "license": "Unsplash License",
+      "width": 1800,
+      "height": 771,
+      "bytes": 352938
+    },
+    {
+      "file": "outdoor.jpg",
+      "photographer": "Clay Banks",
+      "source": "https://unsplash.com/photos/a-wooden-deck-with-a-table-and-chairs-on-it-jxr6sCglU9s",
+      "imageUrl": "https://images.unsplash.com/photo-1716904519810-349244919824?w=1800&q=85&fit=crop&fm=jpg",
+      "license": "Unsplash License",
+      "width": 1800,
+      "height": 1200,
+      "bytes": 891077
+    },
+    {
+      "file": "detail.jpg",
+      "photographer": "Zac Gudakov",
+      "source": "https://unsplash.com/photos/a-kitchen-with-white-cabinets-and-wood-floors-Z8GlHfdn118",
+      "imageUrl": "https://images.unsplash.com/photo-1682888813734-b1b0a4f79385?w=1800&q=85&fit=crop&fm=jpg",
+      "license": "Unsplash License",
+      "width": 1800,
+      "height": 1200,
+      "bytes": 281103
+    }
+  ],
+  "fonts": [
+    {
+      "family": "DM Sans",
+      "file": "dm-sans.woff2",
+      "source": "https://fonts.google.com/specimen/DM+Sans",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "DM-Sans-LICENSE.txt"
+    },
+    {
+      "family": "Instrument Serif",
+      "files": [
+        "instrument-serif.woff2",
+        "instrument-serif-italic.woff2"
+      ],
+      "source": "https://fonts.google.com/specimen/Instrument+Serif",
+      "license": "SIL Open Font License 1.1",
+      "licenseFile": "Instrument-Serif-LICENSE.txt"
+    }
+  ],
+  "branding": [
+    {
+      "file": "logo.png",
+      "source": "Original logo extracted from the supplied In & Out company artwork."
+    },
+    {
+      "file": "logo-horizontal.png",
+      "source": "Edited from the supplied company logo with permission: transparent background and a wider horizontal arrangement.",
+      "width": 2161,
+      "height": 728,
+      "format": "RGBA PNG"
+    }
+  ]
+}
