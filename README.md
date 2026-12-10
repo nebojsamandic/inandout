@@ -2,7 +2,43 @@
 
 A complete, separate construction website and local content studio, built for a design presentation in Visual Studio Code. It uses the supplied In & Out logo, navy branding, local architectural photography, and locally bundled fonts.
 
-**This is a functioning local demo.** Stories, uploaded albums, service changes, settings, and project requests persist on the computer running it. Email delivery, DNS, a custom domain, external databases, and public hosting are deliberately not connected.
+## Share the website
+
+**Public design preview:** [nebojsamandic.github.io/inandout](https://nebojsamandic.github.io/inandout/)
+
+The repository includes two ways to review the website:
+
+| Version | What works |
+| --- | --- |
+| **GitHub Pages** (`docs/`) | The complete public design, service directory, job filters, sample project albums, journal, responsive layouts, and smooth navigation. The request form demonstrates validation and confirmation, but sends and saves nothing. The admin link explains the preview. |
+| **Local Node website** (`public/` + `server.mjs`) | The full content studio, real local sign-in, album uploads, story/service editing, and an inquiry inbox stored on the computer running it. Email delivery is not connected. |
+
+The Pages version is a review link, not a shared database or live customer-inquiry system. Your local `.local-data` folder is never included in the Pages build or committed to GitHub.
+
+## Version 1.2.0 — GitHub Pages preview
+
+This release restores the correct local project structure and adds a dedicated static Pages build. Asset paths work under `/inandout/`, and real hash links support copied URLs, new tabs, refresh, and Back/Forward navigation. For example:
+
+`https://nebojsamandic.github.io/inandout/#/services/kitchen?task=kitchen-tile-backsplashes`
+
+To rebuild the shareable preview after changes to the source:
+
+```bash
+npm run build:pages
+npm test
+```
+
+Commit the updated source and generated `docs/` folder to `main`. GitHub Pages is configured to deploy from **main → /docs**. The build includes an empty `.nojekyll` file, so no Jekyll theme or dependencies are required.
+
+The generator reads only `data/seed.json` and named public assets. It includes published illustrative studies marked `isDemo: true`, strips unknown/private fields, and rejects private upload paths. It never reads saved admin accounts, requests, or local uploads. The static output has no backend files or login credentials.
+
+For a different repository path, use:
+
+```bash
+node scripts/build-pages.mjs --base /your-repository/ --out docs
+```
+
+Only the generated HTML gets the Pages configuration. Running `npm start` continues to use the complete local application. For a live shared admin and delivered inquiries, deploy that Node application on hosting that can run the backend and connect the chosen email service.
 
 ## Version 1.1.0 — logo and navigation update
 
@@ -82,7 +118,7 @@ A simple walkthrough:
 - About page and editable company description.
 - Project request form: name, email, optional phone and project postal code, multiple services, description, preferred timing, optional budget, and contact consent.
 - Mobile layouts, collapsible navigation, keyboard focus styles, reduced-motion support, accessible form labels, and error/empty states.
-- Preview privacy notice and `noindex` directives for the unpublished demo.
+- Preview privacy notices and `noindex` directives for the design demonstration.
 
 ### Content studio
 

@@ -1,0 +1,32 @@
+{
+  "generator": "inandout-pages",
+  "version": "1.2.0",
+  "basePath": "/inandout/",
+  "files": [
+    ".nojekyll",
+    "app.js",
+    "assets/DM-Sans-LICENSE.txt",
+    "assets/Instrument-Serif-LICENSE.txt",
+    "assets/bathroom.jpg",
+    "assets/credits.json",
+    "assets/detail.jpg",
+    "assets/dm-sans.woff2",
+    "assets/exterior.jpg",
+    "assets/favicon.svg",
+    "assets/fonts.css",
+    "assets/instrument-serif-italic.woff2",
+    "assets/instrument-serif.woff2",
+    "assets/kitchen.jpg",
+    "assets/living.jpg",
+    "assets/logo-horizontal.png",
+    "assets/logo.png",
+    "assets/outdoor.jpg",
+    "build-info.json",
+    "content.json",
+    "index.html",
+    "motion.css",
+    "robots.txt",
+    "site-runtime.js",
+    "styles.css"
+  ]
+}

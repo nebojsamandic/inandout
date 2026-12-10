@@ -1,3 +1,4 @@
+import { isPagesPreview, currentRoute, routeUrl, assetUrl, contentUrl, adaptMarkup } from './site-runtime.js?v=1.2.0';
 export let content = null;
 export let csrf = '';
 export function setCsrf(value) { csrf = value; }
@@ -36,6 +37,14 @@ export const icon = (name, cls = '') => {
   return `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.home}</svg>`;
 };
 export async function api(url, options = {}) {
+  if(isPagesPreview){
+    if(url!=='/api/content' || (options.method && options.method!=='GET'))throw new Error('This shared preview does not send requests or provide a live admin session.');
+    const response=await fetch(contentUrl,{credentials:'omit',cache:'no-cache'});
+    if(!response.ok)throw new Error('The preview content could not be loaded. Please reload the page.');
+    const snapshot=await response.json();
+    if(!Array.isArray(snapshot.categories) || !Array.isArray(snapshot.posts) || !snapshot.settings)throw new Error('The preview content is incomplete. Please try again later.');
+    return {categories:snapshot.categories,posts:snapshot.posts.filter(post=>post.status==='published'),settings:snapshot.settings,preview:true};
+  }
   const response = await fetch(url, { credentials:'same-origin', ...options, headers: { ...(options.body ? {'Content-Type':'application/json'} : {}), ...(csrf ? {'X-CSRF-Token':csrf} : {}), ...options.headers }, ...(options.body && typeof options.body !== 'string' ? {body:JSON.stringify(options.body)} : {}) });
   const result = await response.json();
   if (!response.ok) { const error = new Error(result.error || 'Please try again.'); error.status = response.status; throw error; }
@@ -52,9 +61,10 @@ export function confirmAction(title, description, label = 'Delete') {
   });
 }
 export let navigationGuard = null;
-let historyIndex=Number(history.state?.inoutIndex || 0), currentUrl=location.pathname+location.search, revertingHistory=false;
+let historyIndex=Number(history.state?.inoutIndex || 0), currentUrl=currentRoute(), revertingHistory=false;
 let pendingNavigation=null, navigating=false, navigationSequence=0, activeTransition=null;
 const scrollPositions=new Map();
+let lastHistorySignature='';
 const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 history.replaceState({...history.state,inoutIndex:historyIndex},'',location.href);
 history.scrollRestoration='manual';
@@ -62,7 +72,7 @@ export function setNavigationGuard(fn) { navigationGuard=fn; }
 export function navigate(url, options={}) {
   const target=new URL(url,location.href);
   if(target.origin!==location.origin)return Promise.resolve(false);
-  return queueNavigation({kind:'link',url:target.pathname+target.search,options});
+  return queueNavigation({kind:'link',url:currentRoute(target),options});
 }
 function queueNavigation(intent) {
   return new Promise(resolve=>{
@@ -75,9 +85,9 @@ function queueNavigation(intent) {
 }
 function restoreCurrentHistory() {
   const liveIndex=history.state?.inoutIndex;
-  if(location.pathname+location.search===currentUrl && liveIndex===historyIndex)return;
+  if(currentRoute()===currentUrl && liveIndex===historyIndex)return;
   if(typeof liveIndex==='number' && liveIndex!==historyIndex){revertingHistory=true;history.go(historyIndex-liveIndex);}
-  else history.pushState({inoutIndex:historyIndex},'',currentUrl);
+  else history.pushState({inoutIndex:historyIndex},'',routeUrl(currentUrl));
 }
 async function drainNavigation() {
   if(navigating || revertingHistory)return;
@@ -86,7 +96,7 @@ async function drainNavigation() {
     while(pendingNavigation && !revertingHistory){
       const intent=pendingNavigation;pendingNavigation=null;
       try {
-        const sameLocation=intent.kind==='link' && intent.url===currentUrl && location.pathname+location.search===currentUrl;
+        const sameLocation=intent.kind==='link' && intent.url===currentUrl && currentRoute()===currentUrl;
         if(sameLocation && !intent.options.refresh && !/^\/admin(?:[/?]|$)/.test(intent.url)){intent.resolve(true);continue;}
         if(sameLocation)intent.options={...intent.options,replace:true};
         const guard=navigationGuard;
@@ -120,10 +130,10 @@ async function transitionRoute(intent,position,partial) {
       // A superseded Back/Forward may already have moved the browser history.
       const liveIndex=history.state?.inoutIndex;
       if(typeof liveIndex==='number')historyIndex=liveIndex;
-      if(intent.options.replace)history.replaceState({inoutIndex:historyIndex},'',intent.url);
-      else history.pushState({inoutIndex:++historyIndex},'',intent.url);
+      if(intent.options.replace)history.replaceState({inoutIndex:historyIndex},'',routeUrl(intent.url));
+      else history.pushState({inoutIndex:++historyIndex},'',routeUrl(intent.url));
     }else if(typeof intent.index==='number')historyIndex=intent.index;
-    currentUrl=intent.url;
+    currentUrl=intent.url;lastHistorySignature='';
     await render({url:intent.url,isCurrent});
     if(!isCurrent())return;
     incoming=document.querySelector(selector);
@@ -175,7 +185,7 @@ function header(active='') {
 }
 function footer() {
   const s=content.settings;
-  return `<footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a href="/" data-link><img src="/assets/logo-horizontal.png" alt="In & Out Services and Solutions" width="250" height="84"></a><p>Good spaces. Better living.<br>Inside and out.</p></div><div><h3>Explore</h3><a href="/services" data-link>Our services</a><a href="/work" data-link>Our work</a><a href="/blog" data-link>Project journal</a><a href="/about" data-link>About us</a></div><div><h3>Make it happen</h3><a href="/request" data-link>Request an estimate</a>${content.categories.filter(c=>['kitchen','bathroom','decks-outdoor'].includes(c.id)).map(c=>`<a href="/services/${esc(c.id)}" data-link>${esc(c.shortTitle)}</a>`).join('')}</div><div><h3>Let's talk about your space.</h3><p>Big ideas or a small to-do list.<br>We’d love to hear what’s next.</p>${s.phone?`<a href="tel:${esc(s.phone.replace(/[^+\d]/g,''))}">${esc(s.phone)}</a>`:''}${s.email?`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`:''}${s.serviceArea?`<p>${esc(s.serviceArea)}</p>`:''}<a class="text-link" href="/request" data-link>Tell us about your project</a></div></div><div class="container footer-bottom"><p>© ${new Date().getFullYear()} In & Out Services and Solutions.</p><div><a href="/privacy" data-link>Privacy</a><a href="/admin" data-link class="admin-link">Admin login</a></div></div></footer>`;
+  return `<footer class="site-footer"><div class="container footer-main"><div class="footer-brand"><a href="/" data-link><img src="/assets/logo-horizontal.png" alt="In & Out Services and Solutions" width="250" height="84"></a><p>Good spaces. Better living.<br>Inside and out.</p></div><div><h3>Explore</h3><a href="/services" data-link>Our services</a><a href="/work" data-link>Our work</a><a href="/blog" data-link>Project journal</a><a href="/about" data-link>About us</a></div><div><h3>Make it happen</h3><a href="/request" data-link>Request an estimate</a>${content.categories.filter(c=>['kitchen','bathroom','decks-outdoor'].includes(c.id)).map(c=>`<a href="/services/${esc(c.id)}" data-link>${esc(c.shortTitle)}</a>`).join('')}</div><div><h3>Let's talk about your space.</h3><p>Big ideas or a small to-do list.<br>We’d love to hear what’s next.</p>${s.phone?`<a href="tel:${esc(s.phone.replace(/[^+\d]/g,''))}">${esc(s.phone)}</a>`:''}${s.email?`<a href="mailto:${esc(s.email)}">${esc(s.email)}</a>`:''}${s.serviceArea?`<p>${esc(s.serviceArea)}</p>`:''}<a class="text-link" href="/request" data-link>Tell us about your project</a></div></div><div class="container footer-bottom"><p>© ${new Date().getFullYear()} In & Out Services and Solutions.</p><div><a href="/privacy" data-link>Privacy</a><a href="/admin" data-link class="admin-link">${isPagesPreview?'Admin preview':'Admin login'}</a></div></div></footer>`;
 }
 const cta = (title='Your next chapter starts at home.') => `<section class="cta-band"><div class="container cta-inner"><div><span class="eyebrow light">Let’s build something good</span><h2>${title}</h2></div><a class="button button-white" href="/request" data-link>Tell us what you have in mind</a></div></section>`;
 const projectCard=(p,large=false)=>`<article class="project-card ${large?'project-large':''}"><a href="/blog/${esc(p.slug)}" data-link class="project-photo"><img src="${esc(cover(p)?.src || '/assets/detail.jpg')}" alt="${esc(cover(p)?.alt || p.title)}" loading="lazy"><span class="photo-count">${icon('photo')}${p.gallery.length} photos</span>${p.isDemo?'<span class="study-badge">Design study</span>':''}</a><div class="project-tags">${p.categoryIds.slice(0,2).map(id=>`<a data-link href="/services/${esc(id)}">${esc(catName(id))}</a>`).join('<span>/</span>')}</div><h3><a href="/blog/${esc(p.slug)}" data-link>${esc(p.title)}</a></h3>${large?`<p>${esc(p.excerpt)}</p>`:''}</article>`;
@@ -194,7 +204,7 @@ function services() {
 function directoryCard(c) {
   return `<article class="directory-card" data-category="${esc(c.id)}"><div class="directory-top"><span class="service-icon">${icon(c.icon)}</span><span class="small-meta">${esc(c.group)}</span></div><h2><a data-link href="/services/${esc(c.id)}">${esc(c.title)}</a></h2><p>${esc(c.description)}</p><ul>${c.tasks.slice(0,4).map(t=>`<li>${esc(t.title)}</li>`).join('')}</ul><a class="text-link" data-link href="/services/${esc(c.id)}">Explore all ${c.tasks.length} services</a></article>`;
 }
-function serviceDetail(id,search=location.search) {
+function serviceDetail(id,search=new URL(currentRoute(),location.origin).search) {
   const c=content.categories.find(x=>x.id===id); if(!c)return notFound();
   setTitle(c.title);
   const taskId=new URLSearchParams(search).get('task') || '';
@@ -216,13 +226,17 @@ function about() {
   setTitle('About us');
   return `${header('about')}<main id="main"><section class="about-hero container"><div><span class="eyebrow">Meet In & Out</span><h1>For the place<br>you call <em>home.</em></h1><p>${esc(content.settings.about)}</p><a href="/request" data-link class="button">Let’s get to know your project</a></div><img src="/assets/exterior.jpg" alt="A welcoming contemporary home surrounded by greenery"></section><section class="section container about-copy"><span class="eyebrow">Services and solutions</span><h2>One conversation.<br>Plenty of possibilities.</h2><div><p>Some projects start with a big vision. Others start with a loose handle, a tired room, or a corner that could work a little better.</p><p>In & Out brings those ideas into one conversation. From kitchens and bathrooms to outdoor spaces and everyday upkeep, explore the work that fits your plans.</p><p>We start with your priorities, talk through the details, and agree on the scope before the work begins.</p></div></section><section class="values-section section"><div class="container process-grid"><article>${icon('mail')}<h3>A conversation first.</h3><p>There’s room for your questions, ideas, and the things you haven’t quite figured out yet.</p></article><article>${icon('ruler')}<h3>Clarity in the details.</h3><p>A thoughtful discussion of materials, scope, and expectations helps every project start well.</p></article><article>${icon('home')}<h3>Your space, your priorities.</h3><p>Everyday function matters as much as the finished look. Let’s make room for both.</p></article></div></section>${cta()}</main>${footer()}`;
 }
-function requestPage(search=location.search) {
+function requestPage(search=new URL(currentRoute(),location.origin).search) {
   setTitle('Start your project');
   const selected=new URLSearchParams(search).get('service');
-  return `${header()}<main id="main" class="container request-layout"><section class="request-copy"><span class="eyebrow">Tell us what’s next</span><h1>Good things<br>start <em>here.</em></h1><p>A room you’ve been dreaming about.<br>A repair you’re ready to cross off.<br>We’d love to hear about it.</p><div class="request-points"><span>${icon('check')} A little detail is all you need to start.</span><span>${icon('check')} Choose one service or a whole wish list.</span><span>${icon('check')} We’ll talk through the next steps together.</span></div><img src="/assets/detail.jpg" alt="Warm, thoughtful details in a finished kitchen" loading="lazy"><p class="small-meta">Not sure where to begin? That’s what the conversation is for.</p></section><section class="request-form-panel" aria-label="Project request"><span class="eyebrow">Your project starts with you</span><h2>What do you have in mind?</h2><div class="preview-notice">Local preview: this form saves your request in the admin inbox. Email delivery will be connected later.</div><form id="inquiry-form"><div class="form-grid"><label>Your name <span>*</span><input name="name" autocomplete="name" required maxlength="150" placeholder="First and last name"></label><label>Email address <span>*</span><input name="email" type="email" autocomplete="email" required maxlength="250" placeholder="you@example.com"></label><label>Phone number <span class="optional">Optional</span><input name="phone" type="tel" autocomplete="tel" maxlength="50" placeholder="Your phone number"></label><label>Project ZIP / postal code <span class="optional">Optional</span><input name="postcode" autocomplete="postal-code" maxlength="30" placeholder="Where is the project?"></label></div><fieldset class="service-choice"><legend>What can we help with? <span class="optional">Select any that apply</span></legend><div class="checkbox-pills">${content.categories.map(c=>`<label><input type="checkbox" name="categoryIds" value="${esc(c.id)}" ${selected===c.id?'checked':''}><span>${esc(c.shortTitle)}</span></label>`).join('')}</div></fieldset><label>Tell us about your project <span>*</span><textarea name="description" rows="5" required minlength="10" maxlength="5000" placeholder="A little about the space, what you’d like to change, and anything else we should know…"></textarea></label><div class="form-grid"><label>Your ideal timing<select name="timeline"><option value="">I’m still exploring</option><option>As soon as possible</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>Flexible / planning ahead</option></select></label><label>Estimated budget <span class="optional">Optional</span><select name="budget"><option value="">I’d like to discuss it</option><option>Under $5,000</option><option>$5,000–$15,000</option><option>$15,000–$50,000</option><option>$50,000–$100,000</option><option>$100,000+</option></select></label></div><label class="honeypot" aria-hidden="true">Leave this blank<input name="website" autocomplete="off" tabindex="-1"></label><label class="checkbox-label consent"><input name="consent" type="checkbox" required><span>You may contact me about this request. <a href="/privacy" data-link>Privacy details</a>.</span></label><p class="form-error" role="alert" id="inquiry-error"></p><button class="button button-full" type="submit">Submit project request</button><p class="form-note">No commitment. Just the start of a conversation.</p></form></section></main>${footer()}`;
+  return `${header()}<main id="main" class="container request-layout"><section class="request-copy"><span class="eyebrow">Tell us what’s next</span><h1>Good things<br>start <em>here.</em></h1><p>A room you’ve been dreaming about.<br>A repair you’re ready to cross off.<br>We’d love to hear about it.</p><div class="request-points"><span>${icon('check')} A little detail is all you need to start.</span><span>${icon('check')} Choose one service or a whole wish list.</span><span>${icon('check')} We’ll talk through the next steps together.</span></div><img src="/assets/detail.jpg" alt="Warm, thoughtful details in a finished kitchen" loading="lazy"><p class="small-meta">Not sure where to begin? That’s what the conversation is for.</p></section><section class="request-form-panel" aria-label="Project request"><span class="eyebrow">Your project starts with you</span><h2>What do you have in mind?</h2><div class="preview-notice">${isPagesPreview?'Website preview: use sample details to try this form. Nothing entered here is sent or saved.':'Local preview: this form saves your request in the admin inbox. Email delivery will be connected later.'}</div><form id="inquiry-form"><div class="form-grid"><label>Your name <span>*</span><input name="name" autocomplete="name" required maxlength="150" placeholder="First and last name"></label><label>Email address <span>*</span><input name="email" type="email" autocomplete="email" required maxlength="250" placeholder="you@example.com"></label><label>Phone number <span class="optional">Optional</span><input name="phone" type="tel" autocomplete="tel" maxlength="50" placeholder="Your phone number"></label><label>Project ZIP / postal code <span class="optional">Optional</span><input name="postcode" autocomplete="postal-code" maxlength="30" placeholder="Where is the project?"></label></div><fieldset class="service-choice"><legend>What can we help with? <span class="optional">Select any that apply</span></legend><div class="checkbox-pills">${content.categories.map(c=>`<label><input type="checkbox" name="categoryIds" value="${esc(c.id)}" ${selected===c.id?'checked':''}><span>${esc(c.shortTitle)}</span></label>`).join('')}</div></fieldset><label>Tell us about your project <span>*</span><textarea name="description" rows="5" required minlength="10" maxlength="5000" placeholder="A little about the space, what you’d like to change, and anything else we should know…"></textarea></label><div class="form-grid"><label>Your ideal timing<select name="timeline"><option value="">I’m still exploring</option><option>As soon as possible</option><option>Within 1–3 months</option><option>Within 3–6 months</option><option>Flexible / planning ahead</option></select></label><label>Estimated budget <span class="optional">Optional</span><select name="budget"><option value="">I’d like to discuss it</option><option>Under $5,000</option><option>$5,000–$15,000</option><option>$15,000–$50,000</option><option>$50,000–$100,000</option><option>$100,000+</option></select></label></div><label class="honeypot" aria-hidden="true">Leave this blank<input name="website" autocomplete="off" tabindex="-1"></label><label class="checkbox-label consent"><input name="consent" type="checkbox" required><span>${isPagesPreview?'I understand this is a preview and no request will be sent.':'You may contact me about this request.'} <a href="/privacy" data-link>Privacy details</a>.</span></label><p class="form-error" role="alert" id="inquiry-error"></p><button class="button button-full" type="submit">${isPagesPreview?'Preview project request':'Submit project request'}</button><p class="form-note">${isPagesPreview?'This demonstration does not contact the business.':'No commitment. Just the start of a conversation.'}</p></form></section></main>${footer()}`;
+}
+function adminPreview(){
+  return `${header()}<main id="main"><section class="page-intro container"><span class="eyebrow">The In & Out content studio</span><h1>Good work.<br>Worth <em>sharing.</em></h1><p>A look at what happens behind the scenes.</p></section><section class="container section" style="padding-top:0"><div class="preview-notice"><strong>This is the public website preview.</strong> Live admin sign-in and editing are available in the local project, and are not connected to this shared review site. There is no admin account to sign into here.</div><div class="process-grid"><article>${icon('photo')}<h3>Project stories & albums</h3><p>The local studio lets the owner add descriptions, upload photos, choose covers, and publish or remove project stories.</p></article><article>${icon('layers')}<h3>Services & job tags</h3><p>Manage service categories and individual jobs, then tag stories so the right work appears on each service page.</p></article><article>${icon('mail')}<h3>Future project requests</h3><p>The form on this shared preview is a demonstration. It does not send, save, or share any request details.</p></article></div><div class="button-row" style="margin-top:40px"><a class="button" href="/work" data-link>Explore the project stories</a><a class="button button-secondary" href="/services" data-link>Explore the services</a></div></section></main>${footer()}`;
 }
 function privacy() {
   setTitle('Privacy');
+  if(isPagesPreview)return `${header()}<main id="main" class="container legal-page"><span class="eyebrow">A note about your information</span><h1>Privacy in this preview.</h1><p>This shared website is a design demonstration of In & Out Services and Solutions. The project request form does not send or save the details you enter, and it does not contact the business.</p><h2>Trying the form</h2><p>Please use sample details. The form checks the required fields and shows a preview confirmation. There is no connected inbox, email delivery, or customer database on this review website.</p><h2>Admin access and hosting</h2><p>This preview has no live admin login or shared editing. The site does not set an admin session cookie or include analytics or advertising trackers. The hosting provider may keep routine access logs.</p><h2>Before launch</h2><p>The company’s final contact information, privacy notice, secure admin hosting, and request delivery will be configured separately before the live service launches.</p><a class="button" href="/request" data-link>Back to the form preview</a></main>${footer()}`;
   return `${header()}<main id="main" class="container legal-page"><span class="eyebrow">A note about your information</span><h1>Privacy in this preview.</h1><p>This is a local demonstration of the In & Out website. The project request form saves the information you enter to the local project inbox so the website owner can review the workflow. It does not send email or connect to outside customer-management tools.</p><h2>What the form collects</h2><p>Your name, email address, optional phone number and project postal code, selected services, project description, timing, and optional budget. Please use sample details when demonstrating the website.</p><h2>Storage and access</h2><p>Saved requests are available in the signed-in admin area. The administrator can delete requests there. The local files remain until the administrator removes them. The sign-in feature uses an essential session cookie; this preview has no analytics or advertising trackers.</p><h2>Before the website goes live</h2><p>This preview notice should be replaced with the company’s final privacy notice once its contact information, hosting, retention practices, and email provider are confirmed.</p><a class="button" href="/request" data-link>Back to your project</a></main>${footer()}`;
 }
 function notFound() { setTitle('Page not found'); return `${header()}<main id="main" class="container empty-page"><span class="eyebrow">A little off the plan</span><h1>This space is<br>still <em>unbuilt.</em></h1><p>We couldn’t find that page. Let’s get you back to familiar ground.</p><a href="/" class="button" data-link>Back to home</a></main>${footer()}`; }
@@ -235,11 +249,18 @@ function publicEvents() {
   document.querySelectorAll('[data-group]').forEach(b=>b.addEventListener('click',()=>{group=b.dataset.group;document.querySelectorAll('[data-group]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});filterServices();}));
   document.querySelectorAll('[data-task]').forEach(b=>b.addEventListener('click',()=>navigate(`/services/${b.dataset.service}${b.dataset.task?'?task='+encodeURIComponent(b.dataset.task):''}`,{keepScroll:true})));
   let workFilter='all';
-  const filterWork=()=>{const q=document.querySelector('#work-search').value.toLowerCase();const posts=content.posts.filter(p=>(workFilter==='all'||p.categoryIds.includes(workFilter))&&[p.title,p.excerpt,...p.categoryIds.map(catName)].join(' ').toLowerCase().includes(q));document.querySelector('#work-grid').innerHTML=posts.map(p=>projectCard(p,location.pathname==='/blog')).join('');document.querySelector('#no-projects').classList.toggle('hidden',posts.length>0);};
+  const filterWork=()=>{const q=document.querySelector('#work-search').value.toLowerCase();const posts=content.posts.filter(p=>(workFilter==='all'||p.categoryIds.includes(workFilter))&&[p.title,p.excerpt,...p.categoryIds.map(catName)].join(' ').toLowerCase().includes(q));document.querySelector('#work-grid').innerHTML=adaptMarkup(posts.map(p=>projectCard(p,new URL(currentRoute(),location.origin).pathname==='/blog')).join(''));document.querySelector('#no-projects').classList.toggle('hidden',posts.length>0);};
   document.querySelector('#work-search')?.addEventListener('input',filterWork);
   document.querySelectorAll('[data-work-filter]').forEach(b=>b.addEventListener('click',()=>{workFilter=b.dataset.workFilter;document.querySelectorAll('[data-work-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});filterWork();}));
   document.querySelector('#inquiry-form')?.addEventListener('submit',async e=>{
-    e.preventDefault(); const form=e.currentTarget, button=form.querySelector('button[type="submit"]'), error=document.querySelector('#inquiry-error');error.textContent='';button.disabled=true;button.textContent='Saving your request…';
+    e.preventDefault(); const form=e.currentTarget;if(!form.reportValidity())return;
+    const button=form.querySelector('button[type="submit"]'),error=document.querySelector('#inquiry-error');error.textContent='';
+    if(isPagesPreview){
+      const panel=document.querySelector('.request-form-panel');
+      panel.innerHTML=adaptMarkup(`<div class="request-success" tabindex="-1"><span class="success-icon">${icon('check')}</span><span class="eyebrow">Preview complete</span><h2>You’ve tried the request form.</h2><p>This is how the project inquiry experience will work.</p><div class="preview-notice">Nothing was sent or saved. This demonstration did not contact the business or create a project request.</div><p>The live form will be connected after the website is approved.</p><a href="/" data-link class="button">Back to exploring</a></div>`);
+      panel.querySelector('.request-success').focus();panel.scrollIntoView({behavior:reducedMotion()?'instant':'smooth',block:'center'});return;
+    }
+    button.disabled=true;button.textContent='Saving your request…';
     const fd=new FormData(form),payload=Object.fromEntries(fd);payload.categoryIds=fd.getAll('categoryIds');payload.consent=fd.get('consent')==='on';
     try { const result=await api('/api/inquiries',{method:'POST',body:payload});const panel=document.querySelector('.request-form-panel');panel.innerHTML=`<div class="request-success" tabindex="-1"><span class="success-icon">${icon('check')}</span><span class="eyebrow">A good place to start</span><h2>Thanks, ${esc(payload.name.split(' ')[0])}.</h2><p>Your project request has been saved in the demo inbox.</p><div class="preview-notice">This is a preview. No email has been sent. Your request is available in the admin area for review.</div><p class="small-meta">Request reference: ${esc((result.id || '').slice(0,8).toUpperCase())}</p><a href="/" data-link class="button">Back to exploring</a></div>`;panel.querySelector('.request-success').focus();panel.scrollIntoView({behavior:'smooth',block:'center'}); }
     catch(err){error.textContent=err.message;button.disabled=false;button.textContent='Submit project request';}
@@ -249,22 +270,34 @@ let album=null,index=0;
 function paintLightbox() {
   const g=album.gallery[index]; const dialog=document.querySelector('#lightbox');
   const focusSelector=document.activeElement?.matches('[data-lightbox-prev]')?'[data-lightbox-prev]':document.activeElement?.matches('[data-lightbox-next]')?'[data-lightbox-next]':'[data-lightbox-close]';
-  dialog.innerHTML=`<div class="lightbox-top"><span>${esc(album.title)}</span><button class="icon-button" data-lightbox-close aria-label="Close photo viewer">${icon('close')}</button></div><img src="${esc(g.src)}" alt="${esc(g.alt)}"><div class="lightbox-bottom"><button class="button button-glass" data-lightbox-prev ${album.gallery.length<2?'disabled':''}>Previous</button><div><p>${esc(g.caption || g.alt)}</p><span>${index+1} / ${album.gallery.length}</span></div><button class="button button-glass" data-lightbox-next ${album.gallery.length<2?'disabled':''}>Next</button></div>`;
+  dialog.innerHTML=`<div class="lightbox-top"><span>${esc(album.title)}</span><button class="icon-button" data-lightbox-close aria-label="Close photo viewer">${icon('close')}</button></div><img src="${esc(assetUrl(g.src))}" alt="${esc(g.alt)}"><div class="lightbox-bottom"><button class="button button-glass" data-lightbox-prev ${album.gallery.length<2?'disabled':''}>Previous</button><div><p>${esc(g.caption || g.alt)}</p><span>${index+1} / ${album.gallery.length}</span></div><button class="button button-glass" data-lightbox-next ${album.gallery.length<2?'disabled':''}>Next</button></div>`;
   dialog.querySelector('[data-lightbox-close]').onclick=()=>dialog.close();dialog.querySelector('[data-lightbox-prev]').onclick=()=>{index=(index-1+album.gallery.length)%album.gallery.length;paintLightbox();};dialog.querySelector('[data-lightbox-next]').onclick=()=>{index=(index+1)%album.gallery.length;paintLightbox();};
   if(dialog.open)dialog.querySelector(focusSelector).focus({preventScroll:true});
 }
 document.querySelector('#lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();index=(index+(e.key==='ArrowRight'?1:-1)+album.gallery.length)%album.gallery.length;paintLightbox();}});
 document.addEventListener('click',e=>{
+  const skip=e.target.closest('a.skip-link[href="#main"]');
+  if(isPagesPreview && skip && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){
+    e.preventDefault();const main=document.querySelector('#main');if(main){main.setAttribute('tabindex','-1');main.focus({preventScroll:true});main.scrollIntoView({behavior:reducedMotion()?'instant':'smooth',block:'start'});}return;
+  }
   const link=e.target.closest('a[data-link]');if(link && !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){e.preventDefault();navigate(link.getAttribute('href'));}
   const photo=e.target.closest('[data-album]');if(photo){album=content.posts.find(p=>p.id===photo.dataset.album);index=Number(photo.dataset.index);paintLightbox();document.querySelector('#lightbox').showModal();}
 });
-window.addEventListener('popstate',e=>{
-  if(revertingHistory){revertingHistory=false;void drainNavigation();return;}
-  void queueNavigation({kind:'pop',url:location.pathname+location.search,index:e.state?.inoutIndex,options:{}});
-});
+function onHistoryChange(){
+  if(revertingHistory){revertingHistory=false;lastHistorySignature='';void drainNavigation();return;}
+  // Native anchors are not application routes, including the accessible skip link.
+  if(isPagesPreview && location.hash && !location.hash.startsWith('#/'))return;
+  const route=currentRoute(),index=history.state?.inoutIndex;
+  if(route===currentUrl && index===historyIndex)return;
+  const signature=location.href+'|'+String(index);
+  if(signature===lastHistorySignature)return;lastHistorySignature=signature;
+  void queueNavigation({kind:'pop',url:route,index,options:{}});
+}
+window.addEventListener('popstate',onHistoryChange);
+if(isPagesPreview)window.addEventListener('hashchange',onHistoryChange);
 window.addEventListener('beforeunload',e=>{if(navigationGuard){e.preventDefault();e.returnValue='';}});
 function mountPublic(html) {
-  const app=document.querySelector('#app'),template=document.createElement('template');template.innerHTML=html;
+  const app=document.querySelector('#app'),template=document.createElement('template');template.innerHTML=adaptMarkup(html);
   const existingHeader=app.querySelector(':scope > .site-header'),nextHeader=template.content.querySelector('.site-header');
   const existingMain=app.querySelector(':scope > #main'),nextMain=template.content.querySelector('#main');
   const existingFooter=app.querySelector(':scope > .site-footer'),nextFooter=template.content.querySelector('.site-footer');
@@ -281,10 +314,11 @@ function mountPublic(html) {
   if(existingFooter.outerHTML!==nextFooter.outerHTML)existingFooter.replaceWith(nextFooter);
 }
 export async function render(options={}) {
-  const app=document.querySelector('#app'),url=new URL(options.url || location.href,location.origin);
+  const app=document.querySelector('#app'),url=new URL(options.url || currentRoute(),location.origin);
   const route=url.pathname.replace(/\/$/,'') || '/',isCurrent=options.isCurrent || (()=>true);
   if(route.startsWith('/admin')) {
-    const studio=await import('/studio.js?v=1.1.0-final');if(!isCurrent())return;
+    if(isPagesPreview){if(!isCurrent())return;document.body.classList.remove('studio-body');setNavigationGuard(null);setTitle('Admin preview');mountPublic(adminPreview());publicEvents();return;}
+    const studio=await import('./studio.js?v=1.2.0');if(!isCurrent())return;
     document.body.classList.add('studio-body');await studio.renderStudio(route,{isCurrent,search:url.search});return;
   }
   if(!isCurrent())return;
@@ -293,7 +327,7 @@ export async function render(options={}) {
   publicEvents();
 }
 async function boot() { try { await refreshContent(); await render(); }
-catch(error) { document.querySelector('#app').innerHTML=`<main class="container empty-page"><h1>Let’s try that again.</h1><p>${esc(error.message)}</p><p>Make sure the local server is running, then reload this page.</p><button class="button" id="reload">Reload website</button></main>`;document.querySelector('#reload').onclick=()=>location.reload(); }
+catch(error) { document.querySelector('#app').innerHTML=`<main class="container empty-page"><h1>Let’s try that again.</h1><p>${esc(error.message)}</p><p>${isPagesPreview?'Please reload this preview in a moment.':'Make sure the local server is running, then reload this page.'}</p><button class="button" id="reload">Reload website</button></main>`;document.querySelector('#reload').onclick=()=>location.reload(); }
 
 }
 boot();

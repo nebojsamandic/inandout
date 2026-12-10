@@ -1,0 +1,1372 @@
+{
+  "categories": [
+    {
+      "id": "kitchen",
+      "title": "Kitchens",
+      "shortTitle": "Kitchens",
+      "description": "From a better layout to the last cabinet handle. Explore the pieces that make your kitchen work beautifully.",
+      "icon": "kitchen",
+      "group": "Interiors",
+      "image": "/assets/kitchen.jpg",
+      "tasks": [
+        {
+          "id": "kitchen-kitchen-remodeling",
+          "title": "Kitchen remodeling"
+        },
+        {
+          "id": "kitchen-cabinet-installation",
+          "title": "Cabinet installation"
+        },
+        {
+          "id": "kitchen-cabinet-refacing",
+          "title": "Cabinet refacing"
+        },
+        {
+          "id": "kitchen-custom-islands",
+          "title": "Custom islands"
+        },
+        {
+          "id": "kitchen-countertop-installation",
+          "title": "Countertop installation"
+        },
+        {
+          "id": "kitchen-tile-backsplashes",
+          "title": "Tile backsplashes"
+        },
+        {
+          "id": "kitchen-sink-and-faucet-installation",
+          "title": "Sink and faucet installation"
+        },
+        {
+          "id": "kitchen-pantry-storage",
+          "title": "Pantry storage"
+        },
+        {
+          "id": "kitchen-appliance-fitting",
+          "title": "Appliance fitting"
+        },
+        {
+          "id": "kitchen-under-cabinet-lighting",
+          "title": "Under-cabinet lighting"
+        },
+        {
+          "id": "kitchen-kitchen-flooring",
+          "title": "Kitchen flooring"
+        },
+        {
+          "id": "kitchen-kitchen-demolition",
+          "title": "Kitchen demolition"
+        }
+      ]
+    },
+    {
+      "id": "bathroom",
+      "title": "Bathrooms",
+      "shortTitle": "Bathrooms",
+      "description": "Comfort, practical storage and finishes made for everyday use, brought together in one considered space.",
+      "icon": "bath",
+      "group": "Interiors",
+      "image": "/assets/bathroom.jpg",
+      "tasks": [
+        {
+          "id": "bathroom-bathroom-remodeling",
+          "title": "Bathroom remodeling"
+        },
+        {
+          "id": "bathroom-walk-in-showers",
+          "title": "Walk-in showers"
+        },
+        {
+          "id": "bathroom-bathtub-replacement",
+          "title": "Bathtub replacement"
+        },
+        {
+          "id": "bathroom-shower-wall-tile",
+          "title": "Shower wall tile"
+        },
+        {
+          "id": "bathroom-bathroom-floor-tile",
+          "title": "Bathroom floor tile"
+        },
+        {
+          "id": "bathroom-vanity-installation",
+          "title": "Vanity installation"
+        },
+        {
+          "id": "bathroom-toilet-replacement",
+          "title": "Toilet replacement"
+        },
+        {
+          "id": "bathroom-faucet-and-fixture-installation",
+          "title": "Faucet and fixture installation"
+        },
+        {
+          "id": "bathroom-shower-glass-installation",
+          "title": "Shower glass installation"
+        },
+        {
+          "id": "bathroom-waterproofing",
+          "title": "Waterproofing"
+        },
+        {
+          "id": "bathroom-bathroom-ventilation",
+          "title": "Bathroom ventilation"
+        },
+        {
+          "id": "bathroom-accessible-bathroom-updates",
+          "title": "Accessible bathroom updates"
+        }
+      ]
+    },
+    {
+      "id": "living-spaces",
+      "title": "Living & Bedrooms",
+      "shortTitle": "Living spaces",
+      "description": "Make the rooms you spend the most time in feel more open, more useful and more like home.",
+      "icon": "sofa",
+      "group": "Interiors",
+      "image": "/assets/living.jpg",
+      "tasks": [
+        {
+          "id": "living-spaces-living-room-remodeling",
+          "title": "Living room remodeling"
+        },
+        {
+          "id": "living-spaces-bedroom-remodeling",
+          "title": "Bedroom remodeling"
+        },
+        {
+          "id": "living-spaces-dining-room-updates",
+          "title": "Dining room updates"
+        },
+        {
+          "id": "living-spaces-open-plan-layouts",
+          "title": "Open-plan layouts"
+        },
+        {
+          "id": "living-spaces-feature-walls",
+          "title": "Feature walls"
+        },
+        {
+          "id": "living-spaces-built-in-media-units",
+          "title": "Built-in media units"
+        },
+        {
+          "id": "living-spaces-closet-remodeling",
+          "title": "Closet remodeling"
+        },
+        {
+          "id": "living-spaces-home-office-conversions",
+          "title": "Home office conversions"
+        },
+        {
+          "id": "living-spaces-fireplace-surrounds",
+          "title": "Fireplace surrounds"
+        },
+        {
+          "id": "living-spaces-interior-trim",
+          "title": "Interior trim"
+        },
+        {
+          "id": "living-spaces-ceiling-updates",
+          "title": "Ceiling updates"
+        },
+        {
+          "id": "living-spaces-interior-sound-reduction",
+          "title": "Interior sound reduction"
+        }
+      ]
+    },
+    {
+      "id": "basement",
+      "title": "Basements & Attics",
+      "shortTitle": "Basements & attics",
+      "description": "Find more possibilities in the space you already have, from a quiet office to a useful family room.",
+      "icon": "layers",
+      "group": "Interiors",
+      "image": "/assets/living.jpg",
+      "tasks": [
+        {
+          "id": "basement-basement-finishing",
+          "title": "Basement finishing"
+        },
+        {
+          "id": "basement-attic-finishing",
+          "title": "Attic finishing"
+        },
+        {
+          "id": "basement-basement-partitions",
+          "title": "Basement partitions"
+        },
+        {
+          "id": "basement-basement-flooring",
+          "title": "Basement flooring"
+        },
+        {
+          "id": "basement-utility-room-updates",
+          "title": "Utility room updates"
+        },
+        {
+          "id": "basement-laundry-room-installation",
+          "title": "Laundry room installation"
+        },
+        {
+          "id": "basement-home-gym-spaces",
+          "title": "Home gym spaces"
+        },
+        {
+          "id": "basement-storage-room-fit-outs",
+          "title": "Storage room fit-outs"
+        },
+        {
+          "id": "basement-basement-bathroom-additions",
+          "title": "Basement bathroom additions"
+        },
+        {
+          "id": "basement-moisture-management",
+          "title": "Moisture management"
+        },
+        {
+          "id": "basement-interior-insulation",
+          "title": "Interior insulation"
+        },
+        {
+          "id": "basement-stair-access-improvements",
+          "title": "Stair access improvements"
+        }
+      ]
+    },
+    {
+      "id": "flooring-tile",
+      "title": "Flooring & Tile",
+      "shortTitle": "Flooring & tile",
+      "description": "The foundation of a room’s character. Choose surfaces that suit your space and the way you live.",
+      "icon": "tile",
+      "group": "Interiors",
+      "image": "/assets/detail.jpg",
+      "tasks": [
+        {
+          "id": "flooring-tile-hardwood-installation",
+          "title": "Hardwood installation"
+        },
+        {
+          "id": "flooring-tile-hardwood-refinishing",
+          "title": "Hardwood refinishing"
+        },
+        {
+          "id": "flooring-tile-engineered-wood-flooring",
+          "title": "Engineered wood flooring"
+        },
+        {
+          "id": "flooring-tile-luxury-vinyl-flooring",
+          "title": "Luxury vinyl flooring"
+        },
+        {
+          "id": "flooring-tile-laminate-flooring",
+          "title": "Laminate flooring"
+        },
+        {
+          "id": "flooring-tile-ceramic-tile-installation",
+          "title": "Ceramic tile installation"
+        },
+        {
+          "id": "flooring-tile-porcelain-tile-installation",
+          "title": "Porcelain tile installation"
+        },
+        {
+          "id": "flooring-tile-natural-stone-tile",
+          "title": "Natural stone tile"
+        },
+        {
+          "id": "flooring-tile-subfloor-repair",
+          "title": "Subfloor repair"
+        },
+        {
+          "id": "flooring-tile-floor-leveling",
+          "title": "Floor leveling"
+        },
+        {
+          "id": "flooring-tile-tile-and-grout-repair",
+          "title": "Tile and grout repair"
+        },
+        {
+          "id": "flooring-tile-stair-treads-and-risers",
+          "title": "Stair treads and risers"
+        }
+      ]
+    },
+    {
+      "id": "painting-drywall",
+      "title": "Painting & Drywall",
+      "shortTitle": "Painting & drywall",
+      "description": "Crisp surfaces, balanced color and the careful preparation that makes a finish feel complete.",
+      "icon": "paint",
+      "group": "Interiors",
+      "image": "/assets/living.jpg",
+      "tasks": [
+        {
+          "id": "painting-drywall-interior-painting",
+          "title": "Interior painting"
+        },
+        {
+          "id": "painting-drywall-exterior-painting",
+          "title": "Exterior painting"
+        },
+        {
+          "id": "painting-drywall-drywall-installation",
+          "title": "Drywall installation"
+        },
+        {
+          "id": "painting-drywall-drywall-patching",
+          "title": "Drywall patching"
+        },
+        {
+          "id": "painting-drywall-wall-skim-coating",
+          "title": "Wall skim coating"
+        },
+        {
+          "id": "painting-drywall-ceiling-repair",
+          "title": "Ceiling repair"
+        },
+        {
+          "id": "painting-drywall-wallpaper-removal",
+          "title": "Wallpaper removal"
+        },
+        {
+          "id": "painting-drywall-wallpaper-installation",
+          "title": "Wallpaper installation"
+        },
+        {
+          "id": "painting-drywall-trim-and-door-painting",
+          "title": "Trim and door painting"
+        },
+        {
+          "id": "painting-drywall-cabinet-painting",
+          "title": "Cabinet painting"
+        },
+        {
+          "id": "painting-drywall-accent-wall-finishes",
+          "title": "Accent wall finishes"
+        },
+        {
+          "id": "painting-drywall-surface-preparation",
+          "title": "Surface preparation"
+        }
+      ]
+    },
+    {
+      "id": "carpentry",
+      "title": "Carpentry & Built-ins",
+      "shortTitle": "Carpentry",
+      "description": "Purposeful details and practical storage, shaped to fit your room rather than the other way around.",
+      "icon": "hammer",
+      "group": "Interiors",
+      "image": "/assets/detail.jpg",
+      "tasks": [
+        {
+          "id": "carpentry-custom-shelving",
+          "title": "Custom shelving"
+        },
+        {
+          "id": "carpentry-built-in-bookcases",
+          "title": "Built-in bookcases"
+        },
+        {
+          "id": "carpentry-custom-closets",
+          "title": "Custom closets"
+        },
+        {
+          "id": "carpentry-mudroom-storage",
+          "title": "Mudroom storage"
+        },
+        {
+          "id": "carpentry-wainscoting",
+          "title": "Wainscoting"
+        },
+        {
+          "id": "carpentry-crown-molding",
+          "title": "Crown molding"
+        },
+        {
+          "id": "carpentry-baseboards-and-casing",
+          "title": "Baseboards and casing"
+        },
+        {
+          "id": "carpentry-interior-framing",
+          "title": "Interior framing"
+        },
+        {
+          "id": "carpentry-staircase-carpentry",
+          "title": "Staircase carpentry"
+        },
+        {
+          "id": "carpentry-interior-railings",
+          "title": "Interior railings"
+        },
+        {
+          "id": "carpentry-window-seats",
+          "title": "Window seats"
+        },
+        {
+          "id": "carpentry-wood-paneling",
+          "title": "Wood paneling"
+        }
+      ]
+    },
+    {
+      "id": "doors-windows",
+      "title": "Doors & Windows",
+      "shortTitle": "Doors & windows",
+      "description": "Improve the feel, function and finishing details of the openings throughout your home.",
+      "icon": "door",
+      "group": "Interiors",
+      "image": "/assets/exterior.jpg",
+      "tasks": [
+        {
+          "id": "doors-windows-window-replacement",
+          "title": "Window replacement"
+        },
+        {
+          "id": "doors-windows-window-installation",
+          "title": "Window installation"
+        },
+        {
+          "id": "doors-windows-interior-door-installation",
+          "title": "Interior door installation"
+        },
+        {
+          "id": "doors-windows-entry-door-replacement",
+          "title": "Entry door replacement"
+        },
+        {
+          "id": "doors-windows-sliding-patio-doors",
+          "title": "Sliding patio doors"
+        },
+        {
+          "id": "doors-windows-french-door-installation",
+          "title": "French door installation"
+        },
+        {
+          "id": "doors-windows-storm-doors",
+          "title": "Storm doors"
+        },
+        {
+          "id": "doors-windows-door-and-window-trim",
+          "title": "Door and window trim"
+        },
+        {
+          "id": "doors-windows-weatherstripping",
+          "title": "Weatherstripping"
+        },
+        {
+          "id": "doors-windows-door-hardware-replacement",
+          "title": "Door hardware replacement"
+        },
+        {
+          "id": "doors-windows-screen-repair",
+          "title": "Screen repair"
+        },
+        {
+          "id": "doors-windows-window-and-door-sealing",
+          "title": "Window and door sealing"
+        }
+      ]
+    },
+    {
+      "id": "exterior",
+      "title": "Exterior Improvements",
+      "shortTitle": "Exteriors",
+      "description": "Give the outside of your property the same attention as the rooms inside.",
+      "icon": "home",
+      "group": "Exteriors",
+      "image": "/assets/exterior.jpg",
+      "tasks": [
+        {
+          "id": "exterior-siding-installation",
+          "title": "Siding installation"
+        },
+        {
+          "id": "exterior-siding-repair",
+          "title": "Siding repair"
+        },
+        {
+          "id": "exterior-exterior-trim",
+          "title": "Exterior trim"
+        },
+        {
+          "id": "exterior-soffit-and-fascia-repair",
+          "title": "Soffit and fascia repair"
+        },
+        {
+          "id": "exterior-exterior-painting",
+          "title": "Exterior painting"
+        },
+        {
+          "id": "exterior-entryway-upgrades",
+          "title": "Entryway upgrades"
+        },
+        {
+          "id": "exterior-porch-renovations",
+          "title": "Porch renovations"
+        },
+        {
+          "id": "exterior-shutter-installation",
+          "title": "Shutter installation"
+        },
+        {
+          "id": "exterior-facade-repairs",
+          "title": "Facade repairs"
+        },
+        {
+          "id": "exterior-exterior-sealing",
+          "title": "Exterior sealing"
+        },
+        {
+          "id": "exterior-pressure-washing",
+          "title": "Pressure washing"
+        },
+        {
+          "id": "exterior-exterior-stair-repairs",
+          "title": "Exterior stair repairs"
+        }
+      ]
+    },
+    {
+      "id": "roofing-gutters",
+      "title": "Roofing & Gutters",
+      "shortTitle": "Roofing & gutters",
+      "description": "Explore repairs, replacements and drainage improvements for the top of your home.",
+      "icon": "roof",
+      "group": "Exteriors",
+      "image": "/assets/exterior.jpg",
+      "tasks": [
+        {
+          "id": "roofing-gutters-roof-inspections",
+          "title": "Roof inspections"
+        },
+        {
+          "id": "roofing-gutters-roof-leak-repairs",
+          "title": "Roof leak repairs"
+        },
+        {
+          "id": "roofing-gutters-shingle-replacement",
+          "title": "Shingle replacement"
+        },
+        {
+          "id": "roofing-gutters-roof-replacement",
+          "title": "Roof replacement"
+        },
+        {
+          "id": "roofing-gutters-flat-roof-repairs",
+          "title": "Flat roof repairs"
+        },
+        {
+          "id": "roofing-gutters-roof-flashing-repairs",
+          "title": "Roof flashing repairs"
+        },
+        {
+          "id": "roofing-gutters-skylight-installation",
+          "title": "Skylight installation"
+        },
+        {
+          "id": "roofing-gutters-skylight-repairs",
+          "title": "Skylight repairs"
+        },
+        {
+          "id": "roofing-gutters-gutter-installation",
+          "title": "Gutter installation"
+        },
+        {
+          "id": "roofing-gutters-gutter-repairs",
+          "title": "Gutter repairs"
+        },
+        {
+          "id": "roofing-gutters-gutter-cleaning",
+          "title": "Gutter cleaning"
+        },
+        {
+          "id": "roofing-gutters-downspout-installation",
+          "title": "Downspout installation"
+        }
+      ]
+    },
+    {
+      "id": "decks-outdoor",
+      "title": "Decks & Outdoor Living",
+      "shortTitle": "Outdoor living",
+      "description": "Create more room to gather, relax and enjoy the outdoors.",
+      "icon": "sun",
+      "group": "Exteriors",
+      "image": "/assets/outdoor.jpg",
+      "tasks": [
+        {
+          "id": "decks-outdoor-wood-deck-installation",
+          "title": "Wood deck installation"
+        },
+        {
+          "id": "decks-outdoor-composite-decking",
+          "title": "Composite decking"
+        },
+        {
+          "id": "decks-outdoor-deck-repairs",
+          "title": "Deck repairs"
+        },
+        {
+          "id": "decks-outdoor-deck-staining-and-sealing",
+          "title": "Deck staining and sealing"
+        },
+        {
+          "id": "decks-outdoor-deck-railings",
+          "title": "Deck railings"
+        },
+        {
+          "id": "decks-outdoor-patio-construction",
+          "title": "Patio construction"
+        },
+        {
+          "id": "decks-outdoor-pergolas",
+          "title": "Pergolas"
+        },
+        {
+          "id": "decks-outdoor-outdoor-kitchens",
+          "title": "Outdoor kitchens"
+        },
+        {
+          "id": "decks-outdoor-porch-enclosures",
+          "title": "Porch enclosures"
+        },
+        {
+          "id": "decks-outdoor-screened-porches",
+          "title": "Screened porches"
+        },
+        {
+          "id": "decks-outdoor-fence-installation",
+          "title": "Fence installation"
+        },
+        {
+          "id": "decks-outdoor-gate-installation",
+          "title": "Gate installation"
+        }
+      ]
+    },
+    {
+      "id": "landscaping",
+      "title": "Landscaping & Grounds",
+      "shortTitle": "Landscaping",
+      "description": "Thoughtful planting, useful pathways and outdoor spaces that feel connected to your home.",
+      "icon": "leaf",
+      "group": "Exteriors",
+      "image": "/assets/outdoor.jpg",
+      "tasks": [
+        {
+          "id": "landscaping-landscape-refreshes",
+          "title": "Landscape refreshes"
+        },
+        {
+          "id": "landscaping-garden-bed-installation",
+          "title": "Garden bed installation"
+        },
+        {
+          "id": "landscaping-planting-and-shrubs",
+          "title": "Planting and shrubs"
+        },
+        {
+          "id": "landscaping-sod-installation",
+          "title": "Sod installation"
+        },
+        {
+          "id": "landscaping-lawn-restoration",
+          "title": "Lawn restoration"
+        },
+        {
+          "id": "landscaping-mulching",
+          "title": "Mulching"
+        },
+        {
+          "id": "landscaping-landscape-edging",
+          "title": "Landscape edging"
+        },
+        {
+          "id": "landscaping-gravel-paths",
+          "title": "Gravel paths"
+        },
+        {
+          "id": "landscaping-landscape-lighting",
+          "title": "Landscape lighting"
+        },
+        {
+          "id": "landscaping-yard-drainage",
+          "title": "Yard drainage"
+        },
+        {
+          "id": "landscaping-seasonal-cleanup",
+          "title": "Seasonal cleanup"
+        },
+        {
+          "id": "landscaping-raised-garden-beds",
+          "title": "Raised garden beds"
+        }
+      ]
+    },
+    {
+      "id": "concrete-masonry",
+      "title": "Concrete & Masonry",
+      "shortTitle": "Concrete & masonry",
+      "description": "Strong surfaces and lasting details for entries, paths, patios and the areas between.",
+      "icon": "brick",
+      "group": "Exteriors",
+      "image": "/assets/exterior.jpg",
+      "tasks": [
+        {
+          "id": "concrete-masonry-concrete-slabs",
+          "title": "Concrete slabs"
+        },
+        {
+          "id": "concrete-masonry-concrete-sidewalks",
+          "title": "Concrete sidewalks"
+        },
+        {
+          "id": "concrete-masonry-concrete-steps",
+          "title": "Concrete steps"
+        },
+        {
+          "id": "concrete-masonry-driveway-repairs",
+          "title": "Driveway repairs"
+        },
+        {
+          "id": "concrete-masonry-paver-installation",
+          "title": "Paver installation"
+        },
+        {
+          "id": "concrete-masonry-paver-repairs",
+          "title": "Paver repairs"
+        },
+        {
+          "id": "concrete-masonry-brick-repairs",
+          "title": "Brick repairs"
+        },
+        {
+          "id": "concrete-masonry-stone-veneer",
+          "title": "Stone veneer"
+        },
+        {
+          "id": "concrete-masonry-retaining-walls",
+          "title": "Retaining walls"
+        },
+        {
+          "id": "concrete-masonry-masonry-repointing",
+          "title": "Masonry repointing"
+        },
+        {
+          "id": "concrete-masonry-concrete-resurfacing",
+          "title": "Concrete resurfacing"
+        },
+        {
+          "id": "concrete-masonry-patio-restoration",
+          "title": "Patio restoration"
+        }
+      ]
+    },
+    {
+      "id": "plumbing",
+      "title": "Plumbing & Fixtures",
+      "shortTitle": "Plumbing",
+      "description": "Plan the water and fixture updates that help kitchens, bathrooms and utility spaces function.",
+      "icon": "droplet",
+      "group": "Systems & repairs",
+      "image": "/assets/bathroom.jpg",
+      "tasks": [
+        {
+          "id": "plumbing-faucet-replacement",
+          "title": "Faucet replacement"
+        },
+        {
+          "id": "plumbing-sink-installation",
+          "title": "Sink installation"
+        },
+        {
+          "id": "plumbing-toilet-installation",
+          "title": "Toilet installation"
+        },
+        {
+          "id": "plumbing-shower-fixture-replacement",
+          "title": "Shower fixture replacement"
+        },
+        {
+          "id": "plumbing-bathtub-plumbing",
+          "title": "Bathtub plumbing"
+        },
+        {
+          "id": "plumbing-leak-repairs",
+          "title": "Leak repairs"
+        },
+        {
+          "id": "plumbing-drain-repairs",
+          "title": "Drain repairs"
+        },
+        {
+          "id": "plumbing-water-supply-line-updates",
+          "title": "Water supply line updates"
+        },
+        {
+          "id": "plumbing-garbage-disposal-installation",
+          "title": "Garbage disposal installation"
+        },
+        {
+          "id": "plumbing-laundry-hookups",
+          "title": "Laundry hookups"
+        },
+        {
+          "id": "plumbing-outdoor-faucets",
+          "title": "Outdoor faucets"
+        },
+        {
+          "id": "plumbing-water-heater-replacement",
+          "title": "Water heater replacement"
+        }
+      ]
+    },
+    {
+      "id": "electrical-lighting",
+      "title": "Electrical & Lighting",
+      "shortTitle": "Electrical & lighting",
+      "description": "Bring useful light and convenient power to the places you need them.",
+      "icon": "bolt",
+      "group": "Systems & repairs",
+      "image": "/assets/kitchen.jpg",
+      "tasks": [
+        {
+          "id": "electrical-lighting-lighting-installation",
+          "title": "Lighting installation"
+        },
+        {
+          "id": "electrical-lighting-recessed-lighting",
+          "title": "Recessed lighting"
+        },
+        {
+          "id": "electrical-lighting-pendant-lighting",
+          "title": "Pendant lighting"
+        },
+        {
+          "id": "electrical-lighting-under-cabinet-lighting",
+          "title": "Under-cabinet lighting"
+        },
+        {
+          "id": "electrical-lighting-outlet-replacement",
+          "title": "Outlet replacement"
+        },
+        {
+          "id": "electrical-lighting-switch-replacement",
+          "title": "Switch replacement"
+        },
+        {
+          "id": "electrical-lighting-dimmer-installation",
+          "title": "Dimmer installation"
+        },
+        {
+          "id": "electrical-lighting-ceiling-fan-installation",
+          "title": "Ceiling fan installation"
+        },
+        {
+          "id": "electrical-lighting-exterior-lighting",
+          "title": "Exterior lighting"
+        },
+        {
+          "id": "electrical-lighting-landscape-lighting",
+          "title": "Landscape lighting"
+        },
+        {
+          "id": "electrical-lighting-smart-lighting-setup",
+          "title": "Smart lighting setup"
+        },
+        {
+          "id": "electrical-lighting-electrical-panel-upgrades",
+          "title": "Electrical panel upgrades"
+        }
+      ]
+    },
+    {
+      "id": "maintenance",
+      "title": "Repairs & Maintenance",
+      "shortTitle": "Repairs & maintenance",
+      "description": "Take care of the small repairs and finishing jobs that keep a property working well.",
+      "icon": "wrench",
+      "group": "Systems & repairs",
+      "image": "/assets/detail.jpg",
+      "tasks": [
+        {
+          "id": "maintenance-general-home-repairs",
+          "title": "General home repairs"
+        },
+        {
+          "id": "maintenance-punch-list-completion",
+          "title": "Punch-list completion"
+        },
+        {
+          "id": "maintenance-door-adjustments",
+          "title": "Door adjustments"
+        },
+        {
+          "id": "maintenance-cabinet-adjustments",
+          "title": "Cabinet adjustments"
+        },
+        {
+          "id": "maintenance-caulking-and-sealing",
+          "title": "Caulking and sealing"
+        },
+        {
+          "id": "maintenance-grout-refreshes",
+          "title": "Grout refreshes"
+        },
+        {
+          "id": "maintenance-fixture-replacement",
+          "title": "Fixture replacement"
+        },
+        {
+          "id": "maintenance-furniture-assembly",
+          "title": "Furniture assembly"
+        },
+        {
+          "id": "maintenance-shelving-installation",
+          "title": "Shelving installation"
+        },
+        {
+          "id": "maintenance-tv-mounting",
+          "title": "TV mounting"
+        },
+        {
+          "id": "maintenance-seasonal-property-upkeep",
+          "title": "Seasonal property upkeep"
+        },
+        {
+          "id": "maintenance-rental-turnover-repairs",
+          "title": "Rental turnover repairs"
+        }
+      ]
+    },
+    {
+      "id": "commercial",
+      "title": "Commercial Spaces",
+      "shortTitle": "Commercial",
+      "description": "Practical improvements for offices, shops and the spaces where people work.",
+      "icon": "building",
+      "group": "Commercial",
+      "image": "/assets/living.jpg",
+      "tasks": [
+        {
+          "id": "commercial-office-renovations",
+          "title": "Office renovations"
+        },
+        {
+          "id": "commercial-retail-fit-outs",
+          "title": "Retail fit-outs"
+        },
+        {
+          "id": "commercial-commercial-painting",
+          "title": "Commercial painting"
+        },
+        {
+          "id": "commercial-commercial-flooring",
+          "title": "Commercial flooring"
+        },
+        {
+          "id": "commercial-reception-area-updates",
+          "title": "Reception area updates"
+        },
+        {
+          "id": "commercial-workspace-partitions",
+          "title": "Workspace partitions"
+        },
+        {
+          "id": "commercial-meeting-room-fit-outs",
+          "title": "Meeting room fit-outs"
+        },
+        {
+          "id": "commercial-break-room-installation",
+          "title": "Break room installation"
+        },
+        {
+          "id": "commercial-commercial-restroom-updates",
+          "title": "Commercial restroom updates"
+        },
+        {
+          "id": "commercial-storage-and-shelving",
+          "title": "Storage and shelving"
+        },
+        {
+          "id": "commercial-tenant-improvements",
+          "title": "Tenant improvements"
+        },
+        {
+          "id": "commercial-commercial-punch-lists",
+          "title": "Commercial punch lists"
+        }
+      ]
+    },
+    {
+      "id": "renovations",
+      "title": "Renovations & Additions",
+      "shortTitle": "Renovations",
+      "description": "Bring the bigger picture together, whether you are rethinking one floor or planning more space.",
+      "icon": "ruler",
+      "group": "Interiors",
+      "image": "/assets/exterior.jpg",
+      "tasks": [
+        {
+          "id": "renovations-whole-home-renovations",
+          "title": "Whole-home renovations"
+        },
+        {
+          "id": "renovations-room-additions",
+          "title": "Room additions"
+        },
+        {
+          "id": "renovations-garage-conversions",
+          "title": "Garage conversions"
+        },
+        {
+          "id": "renovations-layout-reconfiguration",
+          "title": "Layout reconfiguration"
+        },
+        {
+          "id": "renovations-selective-demolition",
+          "title": "Selective demolition"
+        },
+        {
+          "id": "renovations-framing-and-partitions",
+          "title": "Framing and partitions"
+        },
+        {
+          "id": "renovations-laundry-room-remodeling",
+          "title": "Laundry room remodeling"
+        },
+        {
+          "id": "renovations-mudroom-additions",
+          "title": "Mudroom additions"
+        },
+        {
+          "id": "renovations-accessibility-improvements",
+          "title": "Accessibility improvements"
+        },
+        {
+          "id": "renovations-insulation-upgrades",
+          "title": "Insulation upgrades"
+        },
+        {
+          "id": "renovations-project-planning",
+          "title": "Project planning"
+        },
+        {
+          "id": "renovations-permit-coordination",
+          "title": "Permit coordination"
+        }
+      ]
+    },
+    {
+      "id": "heating-cooling",
+      "title": "Heating & Ventilation",
+      "shortTitle": "Heating & ventilation",
+      "description": "Explore comfort and airflow improvements as part of your wider renovation.",
+      "icon": "fan",
+      "group": "Systems & repairs",
+      "image": "/assets/detail.jpg",
+      "tasks": [
+        {
+          "id": "heating-cooling-bathroom-exhaust-fans",
+          "title": "Bathroom exhaust fans"
+        },
+        {
+          "id": "heating-cooling-kitchen-range-ventilation",
+          "title": "Kitchen range ventilation"
+        },
+        {
+          "id": "heating-cooling-dryer-vent-installation",
+          "title": "Dryer vent installation"
+        },
+        {
+          "id": "heating-cooling-dryer-vent-cleaning",
+          "title": "Dryer vent cleaning"
+        },
+        {
+          "id": "heating-cooling-duct-repairs",
+          "title": "Duct repairs"
+        },
+        {
+          "id": "heating-cooling-vent-and-register-replacement",
+          "title": "Vent and register replacement"
+        },
+        {
+          "id": "heating-cooling-thermostat-installation",
+          "title": "Thermostat installation"
+        },
+        {
+          "id": "heating-cooling-smart-thermostat-setup",
+          "title": "Smart thermostat setup"
+        },
+        {
+          "id": "heating-cooling-mini-split-installation",
+          "title": "Mini-split installation"
+        },
+        {
+          "id": "heating-cooling-heating-system-updates",
+          "title": "Heating system updates"
+        },
+        {
+          "id": "heating-cooling-air-conditioning-installation",
+          "title": "Air conditioning installation"
+        },
+        {
+          "id": "heating-cooling-mechanical-room-improvements",
+          "title": "Mechanical room improvements"
+        }
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "id": "demo-kitchen",
+      "slug": "a-kitchen-made-for-everyday-living",
+      "title": "A kitchen made for everyday living",
+      "excerpt": "Design study: warm finishes, a practical layout and room to gather.",
+      "body": "This design study explores a kitchen that feels comfortable from the first coffee to the last plate cleared. The idea brings useful storage, generous preparation space and a simple material palette into the same conversation.\n\nCabinetry, countertops and a tile backsplash work best when they are planned together. Lighting and the position of everyday appliances matter just as much as the finishes you see first.\n\nThese reference images demonstrate the project album and service tags in this website preview. They are illustrative photographs, not a completed In & Out project.",
+      "categoryIds": [
+        "kitchen",
+        "flooring-tile",
+        "electrical-lighting"
+      ],
+      "taskIds": [
+        "kitchen-cabinet-installation",
+        "kitchen-tile-backsplashes",
+        "kitchen-countertop-installation",
+        "electrical-lighting-pendant-lighting"
+      ],
+      "coverId": "image-1",
+      "status": "published",
+      "publishedAt": "2026-12-01",
+      "featured": true,
+      "isDemo": true,
+      "gallery": [
+        {
+          "id": "image-1",
+          "alt": "A bright kitchen with considered finishes",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/kitchen.jpg"
+        },
+        {
+          "id": "image-2",
+          "alt": "An interior finish detail",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/detail.jpg"
+        },
+        {
+          "id": "image-3",
+          "alt": "An inviting living area",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/living.jpg"
+        }
+      ]
+    },
+    {
+      "id": "demo-bathroom",
+      "slug": "a-quieter-kind-of-bathroom",
+      "title": "A quieter kind of bathroom",
+      "excerpt": "Design study: a calm palette, useful storage and carefully chosen details.",
+      "body": "A bathroom can feel calm without giving up its practical side. This design study considers a simple layout, restrained surfaces and storage that keeps the everyday essentials within reach.\n\nThe planning starts beneath the finish: waterproofing, ventilation and the arrangement of the shower, vanity and fixtures. Tile size, grout color and lighting then bring the room together.\n\nThis is an illustrative album for the website preview. The reference photographs are not completed work by In & Out; real project photos and descriptions can replace them in the admin area.",
+      "categoryIds": [
+        "bathroom",
+        "flooring-tile",
+        "plumbing"
+      ],
+      "taskIds": [
+        "bathroom-walk-in-showers",
+        "bathroom-vanity-installation",
+        "bathroom-waterproofing",
+        "flooring-tile-porcelain-tile-installation"
+      ],
+      "coverId": "image-1",
+      "status": "published",
+      "publishedAt": "2026-11-25",
+      "featured": true,
+      "isDemo": true,
+      "gallery": [
+        {
+          "id": "image-1",
+          "alt": "A bathroom interior with calm finishes",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/bathroom.jpg"
+        },
+        {
+          "id": "image-2",
+          "alt": "An interior finish detail",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/detail.jpg"
+        }
+      ]
+    },
+    {
+      "id": "demo-living",
+      "slug": "room-to-make-yourself-at-home",
+      "title": "Room to make yourself at home",
+      "excerpt": "Design study: a living space connected by light, texture and thoughtful storage.",
+      "body": "A successful living room makes space for the way a household actually uses it. This study looks at a comfortable gathering area with clear circulation, useful storage and finishes that feel connected.\n\nWall color, flooring and built-in carpentry establish the room’s character. Small details, including trim profiles and the placement of lighting, help a renovation feel resolved.\n\nThe album contains illustrative reference imagery for this preview, not a completed company project. Its tags demonstrate how a project can appear under more than one service.",
+      "categoryIds": [
+        "living-spaces",
+        "carpentry",
+        "painting-drywall"
+      ],
+      "taskIds": [
+        "living-spaces-living-room-remodeling",
+        "carpentry-built-in-bookcases",
+        "painting-drywall-interior-painting"
+      ],
+      "coverId": "image-1",
+      "status": "published",
+      "publishedAt": "2026-11-18",
+      "featured": true,
+      "isDemo": true,
+      "gallery": [
+        {
+          "id": "image-1",
+          "alt": "An inviting living area",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/living.jpg"
+        },
+        {
+          "id": "image-2",
+          "alt": "An interior finish detail",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/detail.jpg"
+        },
+        {
+          "id": "image-3",
+          "alt": "A bright kitchen with considered finishes",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/kitchen.jpg"
+        }
+      ]
+    },
+    {
+      "id": "demo-outdoor",
+      "slug": "a-little-more-life-outside",
+      "title": "A little more life outside",
+      "excerpt": "Design study: an outdoor room for slow mornings and evenings together.",
+      "body": "An outdoor space becomes more inviting when it has a clear purpose. This study explores room for seating, a practical connection to the home and planting that gives the setting a softer edge.\n\nDecking, paving and landscape work can be planned as one project. Considering drainage, levels and access early helps the space function as naturally as it looks.\n\nThese are illustrative reference photographs used to demonstrate the website. They do not represent a completed In & Out project.",
+      "categoryIds": [
+        "decks-outdoor",
+        "landscaping",
+        "concrete-masonry"
+      ],
+      "taskIds": [
+        "decks-outdoor-patio-construction",
+        "landscaping-garden-bed-installation",
+        "concrete-masonry-paver-installation"
+      ],
+      "coverId": "image-1",
+      "status": "published",
+      "publishedAt": "2026-11-11",
+      "featured": true,
+      "isDemo": true,
+      "gallery": [
+        {
+          "id": "image-1",
+          "alt": "An outdoor living space",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/outdoor.jpg"
+        },
+        {
+          "id": "image-2",
+          "alt": "A residential exterior",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/exterior.jpg"
+        }
+      ]
+    },
+    {
+      "id": "demo-exterior",
+      "slug": "a-welcoming-first-impression",
+      "title": "A welcoming first impression",
+      "excerpt": "Design study: a considered entry and a fresh approach to the exterior.",
+      "body": "An exterior refresh starts with the parts of a property people use every day: the approach, the front door and the transition indoors. This study brings those elements into a coordinated plan.\n\nFinish choices are only one part of the picture. Doors, trim, siding and paths also need to work together, with repairs and surface preparation considered before the final appearance.\n\nThis sample album uses illustrative reference photographs. It is here to demonstrate the website’s layout and service connections, not to claim a completed In & Out project.",
+      "categoryIds": [
+        "exterior",
+        "doors-windows",
+        "concrete-masonry"
+      ],
+      "taskIds": [
+        "exterior-entryway-upgrades",
+        "doors-windows-entry-door-replacement",
+        "exterior-exterior-trim"
+      ],
+      "coverId": "image-1",
+      "status": "published",
+      "publishedAt": "2026-11-04",
+      "featured": false,
+      "isDemo": true,
+      "gallery": [
+        {
+          "id": "image-1",
+          "alt": "A residential exterior",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/exterior.jpg"
+        },
+        {
+          "id": "image-2",
+          "alt": "An outdoor living space",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/outdoor.jpg"
+        }
+      ]
+    },
+    {
+      "id": "demo-details",
+      "slug": "the-details-that-bring-it-together",
+      "title": "The details that bring it together",
+      "excerpt": "Design study: flooring, finish carpentry and the final layer of a renovation.",
+      "body": "The smaller decisions often determine how complete a space feels. This study looks at the relationship between floor finishes, wall surfaces and the carpentry that joins them.\n\nA consistent trim profile, thoughtful transitions and a carefully chosen finish palette can connect different rooms without making them identical. These decisions are easier to make when they are considered together.\n\nThe imagery is illustrative and is included only for this website preview. Replace this design study with a real project story and upload its photo album through the admin area.",
+      "categoryIds": [
+        "flooring-tile",
+        "carpentry",
+        "painting-drywall"
+      ],
+      "taskIds": [
+        "flooring-tile-hardwood-installation",
+        "carpentry-baseboards-and-casing",
+        "painting-drywall-trim-and-door-painting"
+      ],
+      "coverId": "image-1",
+      "status": "published",
+      "publishedAt": "2026-10-28",
+      "featured": false,
+      "isDemo": true,
+      "gallery": [
+        {
+          "id": "image-1",
+          "alt": "An interior finish detail",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/detail.jpg"
+        },
+        {
+          "id": "image-2",
+          "alt": "An inviting living area",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/living.jpg"
+        },
+        {
+          "id": "image-3",
+          "alt": "A bright kitchen with considered finishes",
+          "caption": "Illustrative design reference — replace with your own project photos.",
+          "src": "/assets/kitchen.jpg"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "companyName": "In & Out",
+    "companySubtitle": "Services and Solutions",
+    "tagline": "Consider it taken care of.",
+    "email": "",
+    "phone": "",
+    "serviceArea": "",
+    "about": "One place to start for the improvements you have in mind. In & Out Services and Solutions brings interior, exterior and everyday property projects together, with space to discuss the details before work begins."
+  }
+}
